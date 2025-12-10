@@ -1,0 +1,100 @@
+<html>
+<head>
+	<title>Sum Finder App by Sumit Botle</title>
+	<style>
+		*{font-size:40px; text-align:center; margin:auto;}
+		body{background-color: linen;}
+	</style>
+</head>
+
+<body>
+	<br/>
+	<h1>Sum Finder App</h1>
+	<br/>
+	<form onsubmit="show()">
+		<input type="number" id="num"  placeholder="Enter Integer"/>
+		<br/><br/>
+		<input type="submit" value="M1"/>
+		<input type="submit" value="M2"/>
+		<input type="submit" value="M3"/>
+	</form>
+		<br/>
+		<h2 id="msg"></h2>
+
+	<script>
+		function show(){
+		event.preventDefault();
+		let num=document.getElementById("num");
+		let msg=document.getElementById("msg");
+		let action=document.activeElement.value;
+
+		if(num.value===""){
+			alert("Please Enter Integer");
+			msg.innerHTML="";
+			num.focus();
+			return;
+		}
+		
+		let n=parseInt(num.value);
+		
+		if(n<1){
+			alert("Invalid Input");
+			msg.innerHTML="";
+			num.value="";
+			num.focus();
+			return;
+		}
+
+		if(action==="M1"){
+			let i=1, sum=0;
+			while(i<=n){
+				sum=sum+i;
+				i++;
+			}
+			msg.innerHTML="M1--> "+sum;			
+		}
+
+		else if(action==="M2"){
+			let i=1, sum=0;
+			do{
+				sum=sum+i;
+				i++;
+			}while(i<=n);
+			msg.innerHTML="M2--> "+sum;
+		}		
+
+		else if(action==="M3"){
+			let sum=0;
+			for(let i=1; i<=n; i++){
+				sum=sum+i;
+			}
+			msg.innerHTML="M3--> "+sum;
+		}
+	}
+	</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
